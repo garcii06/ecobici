@@ -7,7 +7,9 @@ authors = [
     { email = "isragca@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "dlt[duckdb]>=1.33.0",
+]
 
 [project.scripts]
 ecobici = "ecobici:main"
