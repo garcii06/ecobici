@@ -3,18 +3,25 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
+Station = dict[str, Any]
+
 
 class FeedFormatError(ValueError):
     """Raised when a feed response does not have the expected structure."""
 
 
-def extract_stations(payload: dict[str, Any], feed_name: str) -> list[dict[str, Any]]:
+def extract_stations(payload: dict[str, Any], feed_name: str) -> list[Station]:
     """Return the stations of a GBFS feed, tagged with the feed's last_updated."""
     data = payload.get("data")
     stations = data.get("stations") if isinstance(data, dict) else None
 
-    if not isinstance(stations, list) or "last_upadated" not in payload:
-        logger.error("%s: payload is missing data.stations or last_updated", feed_name)
+    if not isinstance(stations, list) or "last_updated" not in payload:
+        logger.error(
+            "%s: unexpected payload structure; top-level keys=%s, data type=%s",
+            feed_name,
+            sorted(payload),
+            type(data).__name__,
+        )
         raise FeedFormatError(f"{feed_name}: unexpected payload structure")
 
     if not stations:

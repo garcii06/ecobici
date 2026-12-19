@@ -14,6 +14,7 @@ def configure_logging(level: str | None = None) -> None:
     numeric_level = known_levels.get(level_name, logging.INFO)
 
     logging.basicConfig(level=numeric_level, format=LOG_FORMAT, stream=sys.stdout)
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
 
     if level_name not in known_levels:
         logging.getLogger(__name__).warning(

@@ -7,5 +7,5 @@ __pycache__/
 .mypy_cache/
 .pytest_cache/
 
-*.duckdb.
+*.duckdb
 .dlt/secrets.toml
